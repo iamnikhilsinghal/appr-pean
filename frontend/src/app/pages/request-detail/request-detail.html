@@ -1,0 +1,45 @@
+<div *ngIf="data" class="card">
+  <h3>{{ data.request.title }}</h3>
+  <p>
+    Status: <b>{{ data.request.status }}</b>
+  </p>
+  <p *ngIf="data.request.document_url">
+    PDF: <a [href]="api + data.request.document_url" target="_blank">Open</a>
+  </p>
+
+  <h4>History</h4>
+  <ul>
+    <li *ngFor="let h of data.history">
+      {{ h.request_status }} by {{ h.from_name }} <span *ngIf="h.to_name">→ {{ h.to_name }}</span> @
+      {{ h.action_time }} <i>({{ h.remarks }})</i>
+    </li>
+  </ul>
+
+  <div
+    *ngIf="
+      auth.hasRole('approver') &&
+      (data.request.status === 'pending' || data.request.status === 'resubmitted')
+    "
+    class="flex"
+  >
+    <div class="card" style="flex: 1">
+      <h4>Approve / Reject</h4>
+      <textarea [(ngModel)]="remarks" placeholder="Remarks"></textarea><br />
+      <button (click)="approve()">Approve</button>
+      <button (click)="reject()">Reject</button>
+    </div>
+    <div class="card" style="flex: 1">
+      <h4>Delegate</h4>
+      <input [(ngModel)]="delegateTo" placeholder="Delegate to Approver ID" />
+      <button (click)="delegate()">Delegate</button>
+    </div>
+  </div>
+
+  <div *ngIf="auth.hasRole('user') && data.request.status === 'rejected'" class="card">
+    <h4>Resubmit</h4>
+    <input [(ngModel)]="title" placeholder="Title" />
+    <textarea [(ngModel)]="description" placeholder="Description"></textarea>
+    <input type="file" (change)="onFile($event)" accept="application/pdf" />
+    <button (click)="resubmit()">Resubmit</button>
+  </div>
+</div>

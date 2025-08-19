@@ -1,0 +1,18 @@
+.card {
+  max-width: 420px;
+  margin: 60px auto;
+}
+
+.card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.card button {
+  margin-top: 10px;
+}

@@ -1,0 +1,19 @@
+<div class="card">
+  <h3>My Requests</h3>
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Category</th>
+      <th>Status</th>
+      <th>Doc</th>
+      <th>Action</th>
+    </tr>
+    <tr *ngFor="let r of rows">
+      <td>{{ r.title }}</td>
+      <td>{{ r.category_title }}</td>
+      <td>{{ r.status }}</td>
+      <td><a *ngIf="r.document_url" [href]="api + r.document_url" target="_blank">PDF</a></td>
+      <td><button (click)="view(r.id)">View</button></td>
+    </tr>
+  </table>
+</div>

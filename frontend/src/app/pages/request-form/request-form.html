@@ -1,0 +1,21 @@
+<div class="card">
+  <h3>Create Request</h3>
+  <form (ngSubmit)="submit()">
+    <label>Category</label>
+    <select [(ngModel)]="category_id" name="category_id" required>
+      <option *ngFor="let c of categories" [value]="c.id">{{ c.title }}</option>
+    </select>
+
+    <input [(ngModel)]="title" name="title" placeholder="Title" required />
+    <textarea
+      [(ngModel)]="description"
+      name="description"
+      placeholder="Description"
+      required
+    ></textarea>
+
+    <input type="file" (change)="onFile($event)" accept="application/pdf" />
+    <button>Create</button>
+  </form>
+  <p *ngIf="msg" style="color: green">{{ msg }}</p>
+</div>

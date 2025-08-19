@@ -1,0 +1,15 @@
+<div class="card">
+  <h3>Approver Inbox</h3>
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+    <tr *ngFor="let r of rows">
+      <td>{{ r.title }}</td>
+      <td>{{ r.status }}</td>
+      <td><button (click)="open(r.id)">Open</button></td>
+    </tr>
+  </table>
+</div>

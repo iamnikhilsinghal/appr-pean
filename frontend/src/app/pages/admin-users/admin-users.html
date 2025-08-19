@@ -1,0 +1,29 @@
+<div class="card">
+  <h3>Manage Users</h3>
+  <form (ngSubmit)="create()">
+    <input [(ngModel)]="name" name="name" placeholder="Name" required />
+    <input [(ngModel)]="email" name="email" placeholder="Email" required />
+    <input [(ngModel)]="password" name="password" placeholder="Password" required />
+    <select [(ngModel)]="role" name="role" required>
+      <option value="user">User</option>
+      <option value="approver">Approver</option>
+      <option value="admin">Admin</option>
+    </select>
+    <button>Create</button>
+  </form>
+
+  <table *ngIf="rows?.length">
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Created</th>
+    </tr>
+    <tr *ngFor="let u of rows">
+      <td>{{ u.name }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.role }}</td>
+      <td>{{ u.created_at | date : 'short' }}</td>
+    </tr>
+  </table>
+</div>

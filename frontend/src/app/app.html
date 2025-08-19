@@ -1,0 +1,24 @@
+<header>
+  <div>🗂️ Workflow App</div>
+  <nav *ngIf="auth.isLoggedIn()">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Dashboard</a
+    >
+    <a *ngIf="auth.hasRole('user')" routerLink="/requests/new" routerLinkActive="active"
+      >New Request</a
+    >
+    <a *ngIf="auth.hasRole('user')" routerLink="/my-requests" routerLinkActive="active"
+      >My Requests</a
+    >
+    <a *ngIf="auth.hasRole('approver')" routerLink="/inbox" routerLinkActive="active"
+      >Approver Inbox</a
+    >
+    <a *ngIf="auth.hasRole('admin')" routerLink="/admin/users" routerLinkActive="active"
+      >Admin Users</a
+    >
+    <a (click)="logout()">Logout</a>
+  </nav>
+</header>
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,9 @@
+<div class="card" style="max-width:420px;margin:40px auto;">
+  <h2>Login</h2>
+  <form (ngSubmit)="submit()">
+    <input [(ngModel)]="email" name="email" placeholder="Email" required />
+    <input [(ngModel)]="password" name="password" type="password" placeholder="Password" required />
+    <button>Login</button>
+  </form>
+  <p *ngIf="error" style="color:red">{{error}}</p>
+</div>
